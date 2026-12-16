@@ -132,7 +132,7 @@ class TestDeleteFiles(FileManagerTestCase):
 
         self.assertEqual(0, test.delete_files())
         test.fs.delete.assert_not_called()
-        test.ui.error.assert_called_once()
+        test.ui.error.assert_called_once_with("Delete: selection broken")
 
 
 class CopyMoveTests:
@@ -207,21 +207,21 @@ class CopyMoveTests:
 
         self.assertEqual(0, self.run_action(test, None))
         self.fs_action(test).assert_not_called()
-        test.ui.error.assert_called_once()
+        test.ui.error.assert_called_once_with(f"{self.title}: destination is missing")
 
     def test_empty_destination(self):
         test = self.new_file_manager(["file1"])
 
         self.assertEqual(0, self.run_action(test, ""))
         self.fs_action(test).assert_not_called()
-        test.ui.error.assert_called_once()
+        test.ui.error.assert_called_once_with(f"{self.title}: destination is missing")
 
     def test_blank_destination(self):
         test = self.new_file_manager(["file1"])
 
         self.assertEqual(0, self.run_action(test, "   "))
         self.fs_action(test).assert_not_called()
-        test.ui.error.assert_called_once()
+        test.ui.error.assert_called_once_with(f"{self.title}: destination is missing")
 
     def test_invalid_destination_keeps_selection(self):
         test = self.new_file_manager(["file1"])
@@ -267,7 +267,7 @@ class CopyMoveTests:
 
         self.assertEqual(0, self.run_action(test, "dest"))
         self.fs_action(test).assert_not_called()
-        test.ui.error.assert_called_once()
+        test.ui.error.assert_called_once_with(f"{self.title}: selection broken")
 
 
 class TestCopyFiles(CopyMoveTests, FileManagerTestCase):
