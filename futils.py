@@ -4,23 +4,23 @@ from ui import UserInterface
 
 class FileListProvider(Protocol):
     def subset(self, indices: list[int]) -> list[str]:
-        pass
+        ...
 
 
 class FileSelection(Protocol):
     def get_and_reset(self) -> list[str]:
-        pass
+        ...
 
 
 class FileSystem(Protocol):
     def copy(self, src: str, dest: str) -> None:
-        pass
+        ...
 
     def move(self, src: str, dest: str) -> None:
-        pass
+        ...
 
     def delete(self, path: str) -> None:
-        pass
+        ...
 
 
 class FileSelector(FileSelection):
