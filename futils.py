@@ -58,26 +58,26 @@ class FileExplorer(FileListProvider):
         self._set_current_path(os.path.expanduser('~'))
 
     def _set_current_path(self, path: str) -> None:
-        """Set current path and update the contents of the current directory"""
+        """Set current path and update the contents of the current directory.
+        Nothing changes if the directory cannot be listed."""
+        contents = os.listdir(path)
         self.current_path = path
-        self.current_directory_contents = os.listdir(self.current_path)
+        self.current_directory_contents = contents
 
     def display_directory_contents(self) -> None:
         """Display contents of the current directory"""
-        try:
-            print(f"\nCurrent Directory: {self.current_path}")
-            print("-" * 50)
-            for index, element in enumerate(self.current_directory_contents):
-                full_path = os.path.join(self.current_path, element)
-                element_type = "📁 Folder" if os.path.isdir(full_path) else "📄 File"
-                print(f"{index}. {element_type}: {element}")
-        except PermissionError:
-            print("Access denied to this directory.")
-        except Exception as e:
-            print(f"Error: {e}")
+        print(f"\nCurrent Directory: {self.current_path}")
+        print("-" * 50)
+        for index, element in enumerate(self.current_directory_contents):
+            full_path = os.path.join(self.current_path, element)
+            element_type = "📁 Folder" if os.path.isdir(full_path) else "📄 File"
+            print(f"{index}. {element_type}: {element}")
 
     def navigate(self, index: int) -> None:
         """Navigate to a subdirectory"""
+        if not 0 <= index < len(self.current_directory_contents):
+            print(f"Navigation error: invalid index {index}")
+            return
         try:
             selected_element = self.current_directory_contents[index]
             full_path = os.path.join(self.current_path, selected_element)
