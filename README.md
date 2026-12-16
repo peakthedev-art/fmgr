@@ -11,3 +11,20 @@ python3 -m unittest discover -v -s . -p "test_*.py"
 ```
 
 In VS Code, the Testing panel uses the same configuration (see `.vscode/settings.json`).
+
+## Code coverage
+
+Install the dev tools once (in a virtual environment):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+```
+
+Run the tests with line **and** branch (if/else) coverage:
+
+```bash
+.venv/bin/pytest --cov=futils --cov-branch --cov-report=term-missing
+```
+
+Add `--cov-report=html` to get a browsable report in `htmlcov/`.
+
