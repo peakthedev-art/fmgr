@@ -112,23 +112,37 @@ class FileManager:
         self.ui = ui
         
     def _process_files(self, title: str, action: Callable[[str, str], None], destination: str=None) -> int:
-        """Process files based on the action"""
+        """Apply the action to each selected file and return the number of files processed successfully.
+        A failure on one file is reported and does not prevent processing the other ones."""
         try:
             selected_files = self.sel.get_and_reset()
-            for file in selected_files:
-                action(file, destination)
-            return len(selected_files)
         except Exception as e:
             self.ui.error(f"{title}: {e}")
             return 0
-        
+
+        processed = 0
+        for file in selected_files:
+            try:
+                action(file, destination)
+                processed += 1
+            except Exception as e:
+                self.ui.error(f"{title} '{file}': {e}")
+        return processed
+
+    def _process_files_to(self, title: str, action: Callable[[str, str], None], destination: str) -> int:
+        """Same as _process_files, but first checks the destination (selection is kept if invalid)"""
+        if destination is None or not destination.strip():
+            self.ui.error(f"{title}: destination is missing")
+            return 0
+        return self._process_files(title, action, destination)
+
     def copy_files(self, destination) -> int:
         """Copy selected files"""
-        return self._process_files("Copy", self.fs.copy, destination)
+        return self._process_files_to("Copy", self.fs.copy, destination)
 
     def move_files(self, destination) -> int:
         """Move selected files"""
-        return self._process_files("Move", self.fs.move, destination)
+        return self._process_files_to("Move", self.fs.move, destination)
 
     def delete_files(self) -> int:
         """Delete selected files"""
