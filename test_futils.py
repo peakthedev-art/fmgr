@@ -97,14 +97,11 @@ class TestDeleteFiles(FileManagerTestCase):
 
     def test_delete_error_message_names_action_and_file(self):
         test = self.new_file_manager(["file1"])
-        test.fs.delete.side_effect = Exception("Delete failed")
+        test.fs.delete.side_effect = OSError("access denied")
 
         test.delete_files()
 
-        msg = test.ui.error.call_args.args[0]
-        self.assertIn("Delete", msg)
-        self.assertIn("file1", msg)
-        self.assertIn("Delete failed", msg)
+        test.ui.error.assert_called_once_with("Delete 'file1': access denied")
 
     def test_delete_first_file_fails_others_still_processed(self):
         test = self.new_file_manager(["file1", "file2", "file3"])
@@ -248,10 +245,7 @@ class CopyMoveTests:
 
         self.run_action(test, "dest")
 
-        msg = test.ui.error.call_args.args[0]
-        self.assertIn(self.title, msg)
-        self.assertIn("file1", msg)
-        self.assertIn("disk full", msg)
+        test.ui.error.assert_called_once_with(f"{self.title} 'file1': disk full")
 
     def test_one_file_fails_others_still_processed(self):
         test = self.new_file_manager(["file1", "file2", "file3"])
