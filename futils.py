@@ -27,7 +27,7 @@ class FileSelector(FileSelection):
     def __init__(self):
         self.selected_files = []
     
-    def select_files_by_indices(self, indices: list[int], file_explorer: FileListProvider) -> list[str]:
+    def select_files_by_indices(self, indices: str, file_explorer: FileListProvider) -> list[str]:
         """Select files based on indices"""
         try:
             selected_indices = [int(i.strip()) for i in indices.split(',')]
