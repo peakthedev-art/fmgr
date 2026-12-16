@@ -28,3 +28,12 @@ Run the tests with line **and** branch (if/else) coverage:
 
 Add `--cov-report=html` to get a browsable report in `htmlcov/`.
 
+## Mutation testing
+
+Mutation testing uses [mutmut](https://github.com/boxed/mutmut) (configured in `setup.cfg`):
+
+```bash
+.venv/bin/mutmut run        # generate and test the mutants
+.venv/bin/mutmut results    # list surviving mutants
+.venv/bin/mutmut show <id>  # show the diff of a mutant
+```
