@@ -140,6 +140,13 @@ class TestFileExplorer(unittest.TestCase):
         self.assertEqual("Navigation error: invalid index 99\n", out)
         self.assertEqual(self.root, self.explorer.current_path)
 
+    def test_navigate_just_past_last_index(self):
+        size = len(self.explorer.current_directory_contents)
+
+        out = self.run_quiet(self.explorer.navigate, size)
+
+        self.assertEqual(f"Navigation error: invalid index {size}\n", out)
+
     def test_navigate_negative_index(self):
         out = self.run_quiet(self.explorer.navigate, -1)
 
